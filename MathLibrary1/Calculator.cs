@@ -65,17 +65,17 @@ namespace MathLibrary1
         public static long Factorial(int n)
         {
             if (n < 0)
-            {
-                throw new ArgumentException("Факториал отрицательного числа не определен.");
-            }
+                throw new ArgumentException("Факториал отрицательного числа не определен.", nameof(n));
 
-            if (n == 0 || n == 1)
-                return 1;
+            if (n > 20)
+                throw new OverflowException($"Факториал {n} превышает максимальное значение для типа long.");
+
+            if (n <= 1) return 1;
 
             long result = 1;
             for (int i = 2; i <= n; i++)
             {
-                result *= i;
+                checked { result *= i; }
             }
             return result;
         }
@@ -90,6 +90,12 @@ namespace MathLibrary1
         {
             x1 = null;
             x2 = null;
+
+            if (double.IsInfinity(a) || double.IsInfinity(b) || double.IsInfinity(c))
+                throw new ArgumentException("Коэффициенты не могут быть бесконечными");
+
+            if (double.IsNaN(a) || double.IsNaN(b) || double.IsNaN(c))
+                throw new ArgumentException("Коэффициенты не могут быть NaN");
 
             if (Math.Abs(a) < double.Epsilon)
             {
