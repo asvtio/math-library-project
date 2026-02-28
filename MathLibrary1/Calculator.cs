@@ -30,26 +30,27 @@ namespace MathLibrary1
             }
             return a / b;
         }
+        // Оптимизированный метод IsPrime
 
         public static bool IsPrime(int number)
         {
-            if (number <= 1)
-                return false;
+            if (number <= 1) return false;
+            if (number == 2) return true;
+            if (number % 2 == 0) return false;
 
-            if (number == 2)
-                return true;
 
-            if (number % 2 == 0)
-                return false;
-
-            for (int i = 3; i <= Math.Sqrt(number); i += 2)
+            // Проверка только нечетных делителей до квадратного корня
+            int limit = (int)Math.Sqrt(number);
+            for (int i = 3; i <= limit; i += 2)
             {
                 if (number % i == 0)
                     return false;
             }
-
             return true;
         }
+      
+
+       
 
         public static double Power(double number, double power)
         {
@@ -111,27 +112,35 @@ namespace MathLibrary1
                 }
             }
 
-            double discriminant = b * b - 4 * a * c;
+            double discriminant = CalculateDiscriminant(a, b, c);
 
             if (discriminant < 0)
+                return false;
+
+            return CalculateRoots(a, b, discriminant, out x1, out x2);
+        }
+        // Разбиение сложного метода на вспомогательные
+        private static double CalculateDiscriminant(double a, double b, double c)
+        {
+            return b * b - 4 * a * c;
+        }
+        private static bool CalculateRoots(double a, double b, double discriminant,
+                                            out double? x1, out double? x2)
+        {
+            x1 = null;
+            x2 = null;
+
+            if (Math.Abs(discriminant) < double.Epsilon)
             {
-                return false; 
-            }
-            else if (Math.Abs(discriminant) < double.Epsilon)
-            {
-               
                 x1 = -b / (2 * a);
                 x2 = x1;
                 return true;
             }
-            else
-            {
-               
-                double sqrtDiscriminant = Math.Sqrt(discriminant);
-                x1 = (-b - sqrtDiscriminant) / (2 * a);
-                x2 = (-b + sqrtDiscriminant) / (2 * a);
-                return true;
-            }
+
+            double sqrtD = Math.Sqrt(discriminant);
+            x1 = (-b - sqrtD) / (2 * a);
+            x2 = (-b + sqrtD) / (2 * a);
+            return true;
         }
     }
 }

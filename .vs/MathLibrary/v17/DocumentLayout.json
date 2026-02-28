@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "D:\\MathLibraryProject\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4BD92E4F-0A1C-43D3-87E7-8E5ECA6AA39E}|MathLibrary.Client\\MathLibrary.Client.csproj|d:\\mathlibraryproject\\mathlibrary.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4BD92E4F-0A1C-43D3-87E7-8E5ECA6AA39E}|MathLibrary.Client\\MathLibrary.Client.csproj|solutionrelative:mathlibrary.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B8A27677-CDD4-4DE2-84E8-E3A2CB84A209}|MathLibrary1\\MathLibrary1.csproj|d:\\mathlibraryproject\\mathlibrary1\\calculator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B8A27677-CDD4-4DE2-84E8-E3A2CB84A209}|MathLibrary1\\MathLibrary1.csproj|solutionrelative:mathlibrary1\\calculator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4BD92E4F-0A1C-43D3-87E7-8E5ECA6AA39E}|MathLibrary.Client\\MathLibrary.Client.csproj|d:\\mathlibraryproject\\mathlibrary.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4BD92E4F-0A1C-43D3-87E7-8E5ECA6AA39E}|MathLibrary.Client\\MathLibrary.Client.csproj|solutionrelative:mathlibrary.client\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,30 +18,30 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Calculator.cs",
               "DocumentMoniker": "D:\\MathLibraryProject\\MathLibrary1\\Calculator.cs",
               "RelativeDocumentMoniker": "MathLibrary1\\Calculator.cs",
               "ToolTip": "D:\\MathLibraryProject\\MathLibrary1\\Calculator.cs",
               "RelativeToolTip": "MathLibrary1\\Calculator.cs",
-              "ViewState": "AQIAAFUAAAAAAAAAAAAwwHQAAAADAAAA",
+              "ViewState": "AQIAAA0AAAAAAAAAAAAmwCkAAABGAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-28T07:36:34.399Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\MathLibraryProject\\MathLibrary.Client\\Program.cs",
               "RelativeDocumentMoniker": "MathLibrary.Client\\Program.cs",
               "ToolTip": "D:\\MathLibraryProject\\MathLibrary.Client\\Program.cs",
               "RelativeToolTip": "MathLibrary.Client\\Program.cs",
-              "ViewState": "AQIAAAUAAAAAAAAAAAAxwCwAAAAFAAAA",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAAB4AAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-28T07:30:02.734Z",
               "EditorCaption": ""
