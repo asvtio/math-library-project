@@ -1,0 +1,132 @@
+﻿using System;
+
+namespace MathLibrary1
+{
+   
+    public class Calculator
+    {
+        public static double Add(double a, double b)
+        {
+            return a + b;
+        }
+
+        public static double Subtract(double a, double b)
+        {
+            return a - b;
+        }
+
+        
+        public static double Multiply(double a, double b)
+        {
+            return a * b;
+        }
+
+        
+        public static double Divide(double a, double b)
+        {
+            if (b == 0)
+            {
+                throw new DivideByZeroException("Делитель не может быть равен нулю.");
+            }
+            return a / b;
+        }
+
+        public static bool IsPrime(int number)
+        {
+            if (number <= 1)
+                return false;
+
+            if (number == 2)
+                return true;
+
+            if (number % 2 == 0)
+                return false;
+
+            for (int i = 3; i <= Math.Sqrt(number); i += 2)
+            {
+                if (number % i == 0)
+                    return false;
+            }
+
+            return true;
+        }
+
+        public static double Power(double number, double power)
+        {
+            return Math.Pow(number, power);
+        }
+
+        /// <summary>
+        /// Вычисляет факториал числа.
+        /// </summary>
+        /// <param name="n">Неотрицательное целое число</param>
+        /// <returns>Факториал числа n</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при отрицательном аргументе</exception>
+        public static long Factorial(int n)
+        {
+            if (n < 0)
+            {
+                throw new ArgumentException("Факториал отрицательного числа не определен.");
+            }
+
+            if (n == 0 || n == 1)
+                return 1;
+
+            long result = 1;
+            for (int i = 2; i <= n; i++)
+            {
+                result *= i;
+            }
+            return result;
+        }
+
+        /// <param name="a">Коэффициент a</param>
+        /// <param name="b">Коэффициент b</param>
+        /// <param name="c">Коэффициент c</param>
+        /// <param name="x1">Первый корень (или null, если нет действительных корней)</param>
+        /// <param name="x2">Второй корень (или null, если нет действительных корней)</param>
+        /// <returns>true, если уравнение имеет действительные корни, иначе false</returns>
+        public static bool SolveQuadratic(double a, double b, double c, out double? x1, out double? x2)
+        {
+            x1 = null;
+            x2 = null;
+
+            if (Math.Abs(a) < double.Epsilon)
+            {
+                if (Math.Abs(b) < double.Epsilon)
+                {
+                    return false; 
+                }
+                else
+                {
+                    x1 = -c / b;
+                    x2 = x1; 
+                    return true;
+                }
+            }
+
+            double discriminant = b * b - 4 * a * c;
+
+            if (discriminant < 0)
+            {
+                return false; 
+            }
+            else if (Math.Abs(discriminant) < double.Epsilon)
+            {
+               
+                x1 = -b / (2 * a);
+                x2 = x1;
+                return true;
+            }
+            else
+            {
+               
+                double sqrtDiscriminant = Math.Sqrt(discriminant);
+                x1 = (-b - sqrtDiscriminant) / (2 * a);
+                x2 = (-b + sqrtDiscriminant) / (2 * a);
+                return true;
+            }
+        }
+    }
+}
+    
