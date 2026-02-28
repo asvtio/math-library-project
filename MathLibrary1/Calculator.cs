@@ -88,37 +88,42 @@ namespace MathLibrary1
         /// <param name="x1">Первый корень (или null, если нет действительных корней)</param>
         /// <param name="x2">Второй корень (или null, если нет действительных корней)</param>
         /// <returns>true, если уравнение имеет действительные корни, иначе false</returns>
+        // Оптимизация для частого случая в SolveQuadratic
         public static bool SolveQuadratic(double a, double b, double c, out double? x1, out double? x2)
         {
             x1 = null;
             x2 = null;
 
-            if (double.IsInfinity(a) || double.IsInfinity(b) || double.IsInfinity(c))
-                throw new ArgumentException("Коэффициенты не могут быть бесконечными");
-
-            if (double.IsNaN(a) || double.IsNaN(b) || double.IsNaN(c))
-                throw new ArgumentException("Коэффициенты не могут быть NaN");
-
+            // Быстрая проверка для линейного случая
             if (Math.Abs(a) < double.Epsilon)
             {
                 if (Math.Abs(b) < double.Epsilon)
-                {
-                    return false; 
-                }
-                else
-                {
-                    x1 = -c / b;
-                    x2 = x1; 
-                    return true;
-                }
+                    return false;
+                x1 = -c / b;
+                x2 = x1;
+                return true;
             }
 
-            double discriminant = CalculateDiscriminant(a, b, c);
+            // Кэширование значения для повторного использования
+            double twoA = 2 * a;
+            double discriminant = b * b - 4 * a * c;
 
             if (discriminant < 0)
                 return false;
 
-            return CalculateRoots(a, b, discriminant, out x1, out x2);
+            double sqrtDiscriminant = Math.Sqrt(discriminant);
+
+            if (Math.Abs(discriminant) < double.Epsilon)
+            {
+                x1 = -b / twoA;
+                x2 = x1;
+            }
+            else
+            {
+                x1 = (-b - sqrtDiscriminant) / twoA;
+                x2 = (-b + sqrtDiscriminant) / twoA;
+            }
+            return true;
         }
         // Разбиение сложного метода на вспомогательные
         private static double CalculateDiscriminant(double a, double b, double c)
