@@ -7,7 +7,7 @@ namespace MathLibrary.Client
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("Демонстрация работы MathLibrary.dll");
+            Console.WriteLine("Полное тестирование MathLibrary");
             Console.WriteLine("Версия 2.0 - Расширенный функционал");
 
             DemonstrateBasicOperations();
