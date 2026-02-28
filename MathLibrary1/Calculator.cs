@@ -94,7 +94,15 @@ namespace MathLibrary1
             x1 = null;
             x2 = null;
 
-            // Быстрая проверка для линейного случая
+            // Проверка на бесконечные значения (из extended-math)
+            if (double.IsInfinity(a) || double.IsInfinity(b) || double.IsInfinity(c))
+                throw new ArgumentException("Коэффициенты не могут быть бесконечными");
+
+            // Проверка на NaN (из extended-math)
+            if (double.IsNaN(a) || double.IsNaN(b) || double.IsNaN(c))
+                throw new ArgumentException("Коэффициенты не могут быть NaN");
+
+            // Быстрая проверка для линейного случая (из performance)
             if (Math.Abs(a) < double.Epsilon)
             {
                 if (Math.Abs(b) < double.Epsilon)
@@ -104,7 +112,7 @@ namespace MathLibrary1
                 return true;
             }
 
-            // Кэширование значения для повторного использования
+            // Кэширование значения для повторного использования (из performance)
             double twoA = 2 * a;
             double discriminant = b * b - 4 * a * c;
 
